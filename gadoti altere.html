@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo mix barbearia | são josé</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --gold: #c5a059;
+            --black: #121212;
+            --gray: #1e1e1e;
+            --white: #ffffff;
+            --silver: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--black); 
+            color: var(--white); 
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; width: 100%; padding: 15px 10%;
+            background: rgba(18, 18, 18, 0.9); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--white); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* BOTÕES FLUTUANTES */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; background-color: #25d366;
+            color: white; width: 60px; height: 60px; border-radius: 50px;
+            display: flex; align-items: center; justify-content: center; font-size: 30px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.4); z-index: 999; animation: pulseZap 2s infinite;
+        }
+
+        .appbarber-float {
+            position: fixed; bottom: 105px; right: 30px; background-color: #ffffff;
+            color: #000; width: 60px; height: 60px; border-radius: 50px;
+            display: flex; align-items: center; justify-content: center; font-size: 24px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.4); z-index: 999; 
+            transition: 0.3s; border: 2px solid var(--gold);
+        }
+        .appbarber-float:hover { transform: scale(1.1); }
+        .appbarber-float img { width: 35px; height: auto; }
+
+        @keyframes pulseZap { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        /* HERO */
+        .hero { 
+            height: 100vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(https://i.postimg.cc/tCkP2CHP/Captura-de-tela-2026-04-25-111325.jpg); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+
+        .logo-wrapper { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
+        .logo-box { border: 2px solid var(--gold); border-radius: 15px; padding: 5px 20px; font-family: 'Oswald', sans-serif; font-size: 2.5rem; color: var(--silver); line-height: 1; margin-bottom: 5px; }
+        .logo-main-text { font-family: 'Oswald', sans-serif; font-size: 5rem; color: var(--silver); letter-spacing: 8px; line-height: 0.9; text-transform: uppercase; }
+        .logo-footer-text { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; letter-spacing: 15px; color: var(--gold); font-weight: bold; margin-top: 5px; text-transform: uppercase; }
+
+        .btn-main { background: var(--gold); color: black; padding: 18px 40px; text-decoration: none; font-weight: bold; border-radius: 5px; text-transform: uppercase; transition: 0.4s; }
+        .btn-main:hover { background: #ffffff; transform: translateY(-5px); }
+
+        /* SEÇÕES GERAIS */
+        .services { padding: 100px 10%; background: var(--black); text-align: center; }
+        .services h2 { font-size: 2.5rem; color: var(--gold); margin-bottom: 50px; text-transform: uppercase; font-family: 'Oswald'; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: var(--gray); padding: 30px; border-radius: 10px; border: 1px solid #333; transition: 0.4s; text-align: left; }
+        .service-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        .service-card h3 { color: var(--gold); font-family: 'Oswald'; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .price-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+        .price-row span:last-child { color: var(--gold); font-weight: bold; }
+        
+        /* REVIEWS / GALERIA */
+        .reviews { padding: 100px 10%; background: #0a0a0a; text-align: center; overflow: hidden; }
+        .reviews h2 { font-size: 2.5rem; color: var(--gold); margin-bottom: 50px; text-transform: uppercase; font-family: 'Oswald'; }
+        .review-card { background: var(--gray); padding: 40px; border-radius: 15px; border-top: 4px solid var(--gold); text-align: left; }
+
+        /* REVEAL */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* AGENDAMENTO */
+        .booking { padding: 100px 10%; background: var(--black); }
+        form { max-width: 550px; margin: 0 auto; background: var(--gray); padding: 40px; border-radius: 10px; }
+        input, select { width: 100%; padding: 14px; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 5px; margin-bottom: 20px; }
+        .btn-submit { width: 100%; background: #25d366; color: white; padding: 16px; border: none; font-weight: bold; cursor: pointer; border-radius: 5px; text-transform: uppercase; }
+
+        footer { padding: 50px; background: black; text-align: center; color: #777; border-top: 1px solid #333; }
+
+        @media (max-width: 768px) { 
+            .nav-links { display: none; } 
+            .logo-main-text { font-size: 3rem; }
+            .logo-box { font-size: 1.8rem; }
+            .logo-footer-text { font-size: 0.8rem; letter-spacing: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div style="font-family: 'Oswald', sans-serif; color: var(--gold); font-size: 1.2rem; border: 1px solid var(--gold); padding: 2px 8px; border-radius: 4px;">BARBEARIA</div>
+        <ul class="nav-links">
+            <li><a href="#">Início</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#cortes">Cortes</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#agendamento">Agendamento</a></li>
+            <li><a href="#feedback">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <a href="https://agendamentos.bestbarbers.app/barbershop/httpsagendamentosestilomixbarbearia?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnebsMLGATKkLL1dxbhoDS_dwjHsy91ymSU1JYgB8BxdTkTEU2q4tE64z05VA_aem_70Wda0fJb7mD3b8x0g3SSg" class="appbarber-float" target="_blank">
+        <img src="https://i.postimg.cc/cCgDSgMz/logo-estilo-mix.jpg" alt="AppBarber">
+    </a>
+    <a href="https://wa.me/554888558044" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="logo-wrapper animate__animated animate__fadeInDown">
+                <div class="logo-box">EMB</div>
+                <h1 class="logo-main-text">Estilo Mix</h1>
+                <div class="logo-footer-text">BARBEARIA</div>
+            </div>
+            <p class="animate__animated animate__fadeInUp" style="letter-spacing: 3px; margin-bottom: 30px;">O CLUBE DA BARBA EM SÃO JOSÉ</p>
+            <a href="#agendamento" class="btn-main animate__animated animate__pulse animate__infinite">Agendar agora</a>
+        </div>
+    </header>
+
+    <section id="equipe" class="services reveal">
+        <h2>Nossa Equipe</h2>
+        <div class="service-grid">
+            <div class="logo-wrapper">
+                <img src="https://i.postimg.cc/kg0R1VBP/Captura-de-tela-2026-04-25-104030.jpg/150" style="border-radius: 50%; border: 3px solid var(--gold); width: 150px; height: 150px; object-fit: cover;">
+                <h3 style="margin-top: 15px;">Gadotti</h3>
+                <p style="color: var(--gold); font-size: 0.8rem;">Master Barber</p>
+            </div>
+            <div class="logo-wrapper">
+                <img src="https://i.postimg.cc/KvdYF6F3/Captura-de-tela-2026-04-25-104300.jpg/150" style="border-radius: 50%; border: 3px solid var(--gold); width: 150px; height: 150px; object-fit: cover;">
+                <h3 style="margin-top: 15px;">FELIPE</h3>
+                <p style="color: var(--gold); font-size: 0.8rem;">Barbeiro</p>
+            </div>
+            <div class="logo-wrapper">
+                <img src="https://i.postimg.cc/QtchMb1b/barbeiro-pirc.jpg/150" style="border-radius: 50%; border: 3px solid var(--gold); width: 150px; height: 150px; object-fit: cover;">
+                <h3 style="margin-top: 15px;">BENEDITO</h3>
+                <p style="color: var(--gold); font-size: 0.8rem;">Barbeiro</p>
+                
+            </div>
+            <div class="logo-wrapper">
+                <img src="https://i.postimg.cc/LXj2sTLD/barbeiro-lucas.jpg/150" style="border-radius: 50%; border: 3px solid var(--gold); width: 150px; height: 150px; object-fit: cover;">
+                <h3 style="margin-top: 15px;">LUCAS</h3>
+                <p style="color: var(--gold); font-size: 0.8rem;">Barbeiro</p>
+            </div>
+            <div class="logo-wrapper">
+                <img src="https://i.postimg.cc/cCgDSgMz/logo-estilo-mix.jpg/150" style="border-radius: 50%; border: 3px solid var(--gold); width: 150px; height: 150px; object-fit: cover;">
+                <h3 style="margin-top: 15px;">higor</h3>
+                <p style="color: var(--gold); font-size: 0.8rem;">Barbeiro</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="cortes" class="reviews reveal">
+        <h2>Galeria de Cortes</h2>
+        <div class="swiper swiperCortes">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="https://i.postimg.cc/26ZDH6Lf/Captura-de-tela-2026-04-25-104502.jpg/300x400" style="width: 100%; border-radius: 10px; border: 1px solid var(--gold);"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/DZXTCZ4k/Captura-de-tela-2026-04-25-104526.jpg/300x400" style="width: 100%; border-radius: 10px; border: 1px solid var(--gold);"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/mDHsdD14/Captura-de-tela-2026-04-25-104433.jpg/300x400" style="width: 100%; border-radius: 10px; border: 1px solid var(--gold);"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/BQgG7RbJ/Captura-de-tela-2026-04-25-104634.jpg/300x400" style="width: 100%; border-radius: 10px; border: 1px solid var(--gold);"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/bN8hTqz6/Captura-de-tela-2026-04-25-104651.jpg/300x400" style="width: 100%; border-radius: 10px; border: 1px solid var(--gold);"></div>
+                
+                <div class="swiper-slide"><img src="https://i.postimg.cc/QtT36tK3/Captura-de-tela-2026-04-25-104549.jpg/300x400" style="width: 100%; border-radius: 10px; border: 1px solid var(--gold);"></div>
+                
+                
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <section id="servicos" class="services reveal">
+        <h2>Tabela de Valores</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>Cortes</h3>
+                <div class="price-row"><span>Corte de Cabelo </span><span>R$ 40</span></div>
+                <div class="price-row"><span>Corte na tesoura </span><span>R$ 50</span></div>
+                <div class="price-row"><span>Corte de Barba </span><span>R$ 30</span></div>
+                <div class="price-row"><span>Limpeza de pele </span><span>R$ 30</span></div>
+                <div class="price-row"><span>Pigmentaçao</span><span>R$ 30</span></div>
+            </div>
+            <div class="service-card">
+                <h3>Combos</h3>
+                <div class="price-row"><span>Cabelo e Barba </span><span>R$ 65</span></div>
+                <div class="price-row"><span>Luzes com corte </span><span>R$ 125</span></div>
+            </div>
+            <div class="service-card">
+                <h3>Estética</h3>
+                <div class="price-row"><span>Sobrancelhas na Navalha</span><span>R$ 7</span></div>
+                <div class="price-row"><span>Depilaçao nazal</span><span>R$ 20</span></div>
+                <div class="price-row"><span>Abordagem visagista</span><span>a partir R$ 50</span></div>
+                <div class="price-row"><span>Pezinho</span><span>a partir R$ 12</span></div>
+            </div>
+            <div class="service-card">
+                <h3>Química</h3>
+                <div class="price-row"><span>Luzes</span><span>a partir R$ 120</span></div>
+                <div class="price-row"><span>Termo Ativa</span><span>a partir R$ 80</span></div>
+                <p style="font-size: 0.7rem; color: #777; margin-top: 10px;">* Reduz volume e alisa fios.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="feedback" class="reviews reveal">
+        <h2>Feedback dos Membros</h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="review-card">
+                        <div style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Ambiente nota mil e profissionais de elite. Estilo mix é diferenciada!"</p>
+                        <span>- Claudinor Camargo</span>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="review-card">
+                        <div style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"A melhor experiência de barbearia que já tive em são josé."</p>
+                        <span>- Douglas Silva</span>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="review-card">
+                        <div style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Corte perfeito e a cerveja está sempre gelada. Recomendo!"</p>
+                        <span>- Vitor Mult</span>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <section id="agendamento" class="booking reveal">
+        <h2 style="text-align: center; color: var(--gold); margin-bottom: 40px; font-size: 2.5rem; font-family: 'Oswald';">RESERVE SEU HORÁRIO</h2>
+        <form id="formAgendamento">
+            <input type="text" id="nome" placeholder="Seu nome" required>
+            <select id="servico">
+                <option value="Corte">Corte Cabelo</option>
+                <option value="Barba">Barba</option>
+                <option value="Combo">Combo Cabelo + Barba</option>
+            </select>
+            <input type="datetime-local" id="dataHora" required>
+            <button type="submit" class="btn-submit">Confirmar via WhatsApp</button>
+        </form>
+    </section>
+
+    <footer><p>© 2026 Estilo Mix barbearia R. Princesa Isabel, 101 - Forquilhinhas, São José - SC, 88106-730</p></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1, spaceBetween: 30, loop: true,
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+            autoplay: { delay: 3000 }
+        });
+
+        var swiperCortes = new Swiper(".swiperCortes", {
+            slidesPerView: 2, spaceBetween: 20, loop: true,
+            pagination: { el: ".swiper-pagination", clickable: true },
+            autoplay: { delay: 2500 },
+            breakpoints: { 768: { slidesPerView: 3 }, 1024: { slidesPerView: 4 } }
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) { reveals[i].classList.add("active"); }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        document.getElementById('formAgendamento').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fone = "554796121369";
+            const msg = `*GADOTT BARBER CLUB*%0A*Novo Agendamento*%0A*Cliente:* ${document.getElementById('nome').value}%0A*Serviço:* ${document.getElementById('servico').value}%0A*Data/Hora:* ${document.getElementById('dataHora').value}`;
+            window.open(`https://wa.me/${fone}?text=${msg}`, '_blank');
+        });
+    </script>
+</body>
+</html>
